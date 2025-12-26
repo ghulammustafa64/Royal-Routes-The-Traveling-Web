@@ -1,0 +1,1368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RoyalRoutes | Discover Royal Travel Experiences</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="./style.css">
+    <style>
+        /* Critical CSS for above-the-fold content */
+        :root {
+            --royal-burgundy: #800020;
+            --royal-gold: #D4AF37;
+            --royal-ivory: #FFFFF0;
+            --royal-navy: #0A1A3A;
+            --royal-cream: #F5F5DC;
+            --royal-slate: #2C3E50;
+            --royal-teal: #008080;
+            --royal-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            --royal-radius: 12px;
+            --royal-transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--royal-ivory);
+            color: var(--royal-slate);
+            overflow-x: hidden;
+        }
+        
+        .royal-preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--royal-navy);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+        
+        .royal-crown-loader {
+            font-size: 4rem;
+            color: var(--royal-gold);
+            animation: crown-spin 2s infinite linear;
+        }
+        
+        @keyframes crown-spin {
+            0% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(180deg) scale(1.2); }
+            100% { transform: rotate(360deg) scale(1); }
+        }
+        
+        .royal-skip-link {
+            position: absolute;
+            top: -100px;
+            left: 0;
+            background: var(--royal-burgundy);
+            color: white;
+            padding: 15px;
+            z-index: 999;
+            text-decoration: none;
+            border-radius: 0 0 10px 0;
+        }
+        
+        .royal-skip-link:focus {
+            top: 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Skip to content link for accessibility -->
+    <a href="#main-content" class="royal-skip-link">Skip to main content</a>
+    
+    <!-- Preloader -->
+    <div class="royal-preloader">
+        <div class="royal-crown-loader">.</div>
+    </div>
+    
+    <!-- Header & Navigation -->
+    <header class="royal-header">
+        <div class="royal-header-container">
+            <!-- Logo -->
+            <div class="royal-logo-section">
+                <a href="/" class="royal-logo-link">
+                    <div class="royal-logo-animation">
+                        <span class="royal-logo-crown"></span>
+                        <span class="royal-logo-text">RoyalRoutes</span>
+                    </div>
+                    <div class="royal-logo-tagline">Travel Like Royalty</div>
+                </a>
+            </div>
+
+            <!-- Primary Navigation -->
+            <nav class="royal-main-nav" aria-label="Main Navigation">
+                <ul class="royal-nav-list">
+                    <li class="royal-nav-item">
+                        <a href="#discover" class="royal-nav-link royal-nav-discovery">
+                            <i class="fas fa-compass"></i>
+                            <span class="royal-nav-text">Discover</span>
+                            <span class="royal-nav-pulse"></span>
+                        </a>
+                    </li>
+                    <li class="royal-nav-item">
+                        <a href="#destinations" class="royal-nav-link royal-nav-destinations">
+                            <i class="fas fa-map-marked-alt"></i>
+                            <span class="royal-nav-text">Destinations</span>
+                        </a>
+                    </li>
+                    <li class="royal-nav-item">
+                        <a href="#experiences" class="royal-nav-link royal-nav-experiences">
+                            <i class="fas fa-crown"></i>
+                            <span class="royal-nav-text">Royal Experiences</span>
+                        </a>
+                    </li>
+                    <li class="royal-nav-item">
+                        <a href="#community" class="royal-nav-link royal-nav-community">
+                            <i class="fas fa-users"></i>
+                            <span class="royal-nav-text">Community</span>
+                            <span class="royal-live-indicator">Live</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <!-- Search Bar -->
+            <div class="royal-search-experience">
+                <div class="royal-search-container">
+                    <i class="fas fa-search royal-search-icon"></i>
+                    <input type="text" class="royal-search-input" placeholder="Where would royalty travel today?" aria-label="Search destinations">
+                    <button class="royal-search-action" aria-label="Search">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+                <div class="royal-search-suggestions"></div>
+            </div>
+
+            <!-- User Section -->
+            <div class="royal-user-context">
+                <button class="royal-user-action" aria-label="User menu">
+                    <div class="royal-avatar-container">
+                        <div class="royal-avatar-placeholder">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <div class="royal-notification-dot"></div>
+                    </div>
+                    <span class="royal-user-greeting">Welcome, Traveler</span>
+                </button>
+                <div class="royal-user-dropdown">
+                    <a href="#profile" class="royal-dropdown-item"><i class="fas fa-user"></i> My Profile</a>
+                    <a href="#bookings" class="royal-dropdown-item"><i class="fas fa-suitcase"></i> My Bookings</a>
+                    <a href="#saved" class="royal-dropdown-item"><i class="fas fa-heart"></i> Saved Places</a>
+                    <a href="#settings" class="royal-dropdown-item"><i class="fas fa-cog"></i> Settings</a>
+                    <a href="#logout" class="royal-dropdown-item royal-logout-item"><i class="fas fa-sign-out-alt"></i> Log Out</a>
+                </div>
+            </div>
+
+            <!-- Language/Currency -->
+            <div class="royal-lang-currency">
+                <button class="royal-lang-btn" aria-label="Language selection">
+                    <i class="fas fa-globe"></i>
+                    <span>EN</span>
+                </button>
+                <button class="royal-currency-btn" aria-label="Currency selection">
+                    <i class="fas fa-dollar-sign"></i>
+                    <span>USD</span>
+                </button>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button class="royal-mobile-menu-btn" aria-label="Mobile menu">
+                <span class="royal-menu-bar royal-bar-1"></span>
+                <span class="royal-menu-bar royal-bar-2"></span>
+                <span class="royal-menu-bar royal-bar-3"></span>
+            </button>
+        </div>
+
+        <!-- Contextual Sub-navigation -->
+        <div class="royal-contextual-subnav">
+            <div class="royal-subnav-content">
+                <!-- Dynamic content will be loaded here by JavaScript -->
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="main-content" class="royal-main-content">
+        <!-- Hero Section -->
+        <section class="royal-hero-section">
+            <div class="royal-hero-background">
+                <div class="royal-hero-gradient royal-gradient-1"></div>
+                <div class="royal-hero-gradient royal-gradient-2"></div>
+                <div class="royal-hero-gradient royal-gradient-3"></div>
+                
+                <!-- Hero Image - Carefully selected premium travel image -->
+                <div class="royal-hero-image-container">
+                    <div class="royal-hero-image royal-image-1" style="background-image: url('./assets/first.avif')"></div>
+                    <div class="royal-hero-image royal-image-2" style="background-image: url('./assets/hero1.avif')"></div>
+                    <div class="royal-hero-image royal-image-3" style="background-image: url('./assets/group.avif')"></div>
+                </div>
+            </div>
+
+            <div class="royal-hero-content">
+                <div class="royal-hero-text">
+                    <h1 class="royal-hero-title">
+                        <span class="royal-title-line royal-line-1">Experience</span>
+                        <span class="royal-title-line royal-line-2">The World</span>
+                        <span class="royal-title-line royal-line-3">Like</span>
+                        <span class="royal-title-line royal-line-4">Royalty</span>
+                    </h1>
+                    
+                    <div class="royal-hero-subtitle">
+                        <span class="royal-rotating-text">
+                            <span class="royal-rotating-word royal-word-1">Luxurious</span>
+                            <span class="royal-rotating-word royal-word-2">Exclusive</span>
+                            <span class="royal-rotating-word royal-word-3">Authentic</span>
+                            <span class="royal-rotating-word royal-word-4">Unforgettable</span>
+                        </span>
+                        <span class="royal-subtitle-static"> Travel Experiences</span>
+                    </div>
+
+                    <p class="royal-hero-description">
+                        Discover handpicked destinations, royal accommodations, and experiences fit for royalty. 
+                        Join our community of elite travelers.
+                    </p>
+                </div>
+
+                <!-- Interactive Destination Finder -->
+                <div class="royal-destination-finder">
+                    <div class="royal-finder-container">
+                        <div class="royal-finder-tabs">
+                            <button class="royal-finder-tab royal-tab-active" data-tab="destinations">
+                                <i class="fas fa-map-marker-alt"></i>
+                                Destinations
+                            </button>
+                            <button class="royal-finder-tab" data-tab="experiences">
+                                <i class="fas fa-crown"></i>
+                                Experiences
+                            </button>
+                            <button class="royal-finder-tab" data-tab="stays">
+                                <i class="fas fa-hotel"></i>
+                                Royal Stays
+                            </button>
+                        </div>
+
+                        <div class="royal-finder-content">
+                            <div class="royal-finder-form">
+                                <div class="royal-form-group">
+                                    <div class="royal-input-with-icon">
+                                        <i class="fas fa-search-location"></i>
+                                        <input type="text" class="royal-destination-input" placeholder="Where to?">
+                                    </div>
+                                </div>
+                                
+                                <div class="royal-form-group">
+                                    <div class="royal-date-range">
+                                        <div class="royal-input-with-icon">
+                                            <i class="fas fa-calendar-alt"></i>
+                                            <input type="text" class="royal-date-input" placeholder="Check-in">
+                                        </div>
+                                        <div class="royal-date-separator">
+                                            <i class="fas fa-arrow-right"></i>
+                                        </div>
+                                        <div class="royal-input-with-icon">
+                                            <i class="fas fa-calendar-alt"></i>
+                                            <input type="text" class="royal-date-input" placeholder="Check-out">
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="royal-form-group">
+                                    <div class="royal-input-with-icon">
+                                        <i class="fas fa-user-friends"></i>
+                                        <select class="royal-guests-select">
+                                            <option value="1">1 Traveler</option>
+                                            <option value="2" selected>2 Travelers</option>
+                                            <option value="3">3 Travelers</option>
+                                            <option value="4">4 Travelers</option>
+                                            <option value="5+">5+ Travelers</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                
+                                <button class="royal-finder-button">
+                                    <i class="fas fa-search"></i>
+                                    Find Royal Experiences
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Stats -->
+                <div class="royal-live-stats">
+                    <div class="royal-stat-item">
+                        <span class="royal-stat-icon">
+                            <i class="fas fa-users"></i>
+                        </span>
+                        <div class="royal-stat-content">
+                            <span class="royal-stat-number royal-counter" data-count="15423">15,423</span>
+                            <span class="royal-stat-label">Royal Travelers</span>
+                        </div>
+                    </div>
+                    <div class="royal-stat-item">
+                        <span class="royal-stat-icon">
+                            <i class="fas fa-map-marked-alt"></i>
+                        </span>
+                        <div class="royal-stat-content">
+                            <span class="royal-stat-number royal-counter" data-count="892">892</span>
+                            <span class="royal-stat-label">Exclusive Destinations</span>
+                        </div>
+                    </div>
+                    <div class="royal-stat-item">
+                        <span class="royal-stat-icon">
+                            <i class="fas fa-star"></i>
+                        </span>
+                        <div class="royal-stat-content">
+                            <span class="royal-stat-number royal-counter" data-count="4.9">4.9</span>
+                            <span class="royal-stat-label">Average Rating</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scroll Indicator -->
+            <div class="royal-scroll-indicator">
+                <div class="royal-mouse-container">
+                    <div class="royal-mouse-wheel"></div>
+                </div>
+                <span class="royal-scroll-text">Scroll to Discover</span>
+            </div>
+        </section>
+
+        <!-- Featured Destinations -->
+        <section id="destinations" class="royal-destinations-section">
+            <div class="royal-section-header">
+                <div class="royal-header-content">
+                    <h2 class="royal-section-title">
+                        <span class="royal-title-highlight">Featured</span>
+                        Royal Destinations
+                    </h2>
+                    <p class="royal-section-subtitle">
+                        Handpicked destinations that offer royal treatment and unforgettable experiences
+                    </p>
+                </div>
+                
+                <div class="royal-section-controls">
+                    <button class="royal-view-toggle royal-view-active" data-view="grid">
+                        <i class="fas fa-th-large"></i>
+                    </button>
+                    <button class="royal-view-toggle" data-view="list">
+                        <i class="fas fa-list"></i>
+                    </button>
+                    <button class="royal-view-toggle" data-view="map">
+                        <i class="fas fa-map"></i>
+                    </button>
+                    
+                    <a href="#all-destinations" class="royal-view-all">
+                        View All
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Destination Filter -->
+            <div class="royal-destination-filter">
+                <div class="royal-filter-tags">
+                    <button class="royal-filter-tag royal-tag-active" data-filter="all">All</button>
+                    <button class="royal-filter-tag" data-filter="europe">
+                        <i class="fas fa-landmark"></i>
+                        Europe
+                    </button>
+                    <button class="royal-filter-tag" data-filter="asia">
+                        <i class="fas fa-torii-gate"></i>
+                        Asia
+                    </button>
+                    <button class="royal-filter-tag" data-filter="islands">
+                        <i class="fas fa-umbrella-beach"></i>
+                        Islands
+                    </button>
+                    <button class="royal-filter-tag" data-filter="cultural">
+                        <i class="fas fa-theater-masks"></i>
+                        Cultural
+                    </button>
+                    <button class="royal-filter-tag" data-filter="luxury">
+                        <i class="fas fa-crown"></i>
+                        Luxury
+                    </button>
+                </div>
+                
+                <div class="royal-advanced-filter">
+                    <button class="royal-filter-toggle">
+                        <i class="fas fa-sliders-h"></i>
+                        Advanced Filters
+                    </button>
+                    <div class="royal-filter-dropdown">
+                        <div class="royal-filter-group">
+                            <label class="royal-filter-label">Price Range</label>
+                            <div class="royal-price-slider">
+                                <input type="range" class="royal-range-input" min="0" max="10000" value="5000">
+                                <div class="royal-range-values">
+                                    <span class="royal-range-min">$0</span>
+                                    <span class="royal-range-max">$10,000+</span>
+                                    <span class="royal-range-current">Selected: $5,000</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="royal-filter-group">
+                            <label class="royal-filter-label">Rating</label>
+                            <div class="royal-rating-filter">
+                                <button class="royal-rating-option royal-rating-active" data-rating="4+">4+ Stars</button>
+                                <button class="royal-rating-option" data-rating="4.5+">4.5+ Stars</button>
+                                <button class="royal-rating-option" data-rating="5">5 Stars Only</button>
+                            </div>
+                        </div>
+                        
+                        <div class="royal-filter-group">
+                            <label class="royal-filter-label">Experience Type</label>
+                            <div class="royal-experience-filter">
+                                <label class="royal-checkbox-label">
+                                    <input type="checkbox" checked>
+                                    <span class="royal-checkbox-custom"></span>
+                                    Historic Palaces
+                                </label>
+                                <label class="royal-checkbox-label">
+                                    <input type="checkbox" checked>
+                                    <span class="royal-checkbox-custom"></span>
+                                    Private Tours
+                                </label>
+                                <label class="royal-checkbox-label">
+                                    <input type="checkbox">
+                                    <span class="royal-checkbox-custom"></span>
+                                    Gourmet Dining
+                                </label>
+                                <label class="royal-checkbox-label">
+                                    <input type="checkbox">
+                                    <span class="royal-checkbox-custom"></span>
+                                    Spa & Wellness
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Destination Cards Grid -->
+            <div class="royal-destinations-grid" id="destinations-grid">
+                <!-- Destination Card 1 - Santorini -->
+                <div class="royal-destination-card" data-category="islands luxury" data-rating="4.8">
+                    <div class="royal-card-image">
+                        <img src="./assets/nazara.avif" alt="Santorini, Greece - White buildings with blue domes overlooking the sea" loading="lazy">
+                        <div class="royal-card-overlay">
+                            <button class="royal-card-save" aria-label="Save destination">
+                                <i class="far fa-heart"></i>
+                            </button>
+                            <span class="royal-card-badge royal-premium-badge">
+                                <i class="fas fa-crown"></i>
+                                Premium
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <div class="royal-card-content">
+                        <div class="royal-card-header">
+                            <h3 class="royal-card-title">Santorini, Greece</h3>
+                            <div class="royal-card-rating">
+                                <div class="royal-stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </div>
+                                <span class="royal-rating-text">4.8 (2.4k reviews)</span>
+                            </div>
+                        </div>
+                        
+                        <p class="royal-card-description">
+                            Experience breathtaking sunsets from luxury cave houses overlooking the Aegean Sea. Private yacht tours and exclusive wine tasting.
+                        </p>
+                        
+                        <div class="royal-card-features">
+                            <span class="royal-feature">
+                                <i class="fas fa-umbrella-beach"></i>
+                                Beachfront
+                            </span>
+                            <span class="royal-feature">
+                                <i class="fas fa-wine-glass-alt"></i>
+                                Wine Tours
+                            </span>
+                            <span class="royal-feature">
+                                <i class="fas fa-ship"></i>
+                                Yacht Access
+                            </span>
+                        </div>
+                        
+                        <div class="royal-card-footer">
+                            <div class="royal-price-info">
+                                <span class="royal-price-from">From</span>
+                                <span class="royal-price">$4,200</span>
+                                <span class="royal-price-note">per person</span>
+                            </div>
+                            <button class="royal-explore-btn">
+                                Explore
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="royal-card-hover">
+                        <div class="royal-hover-content">
+                            <h4>Exclusive Offers</h4>
+                            <ul class="royal-offer-list">
+                                <li><i class="fas fa-check-circle"></i> Free airport transfer</li>
+                                <li><i class="fas fa-check-circle"></i> Private sunset cruise</li>
+                                <li><i class="fas fa-check-circle"></i> Wine tasting experience</li>
+                            </ul>
+                            <button class="royal-quick-view">Quick View</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Destination Card 2 - Kyoto -->
+                <div class="royal-destination-card" data-category="asia cultural" data-rating="4.9">
+                    <div class="royal-card-image">
+                        <img src="./assets/china.avif" alt="Kyoto, Japan - Traditional temple with cherry blossoms" loading="lazy">
+                        <div class="royal-card-overlay">
+                            <button class="royal-card-save" aria-label="Save destination">
+                                <i class="far fa-heart"></i>
+                            </button>
+                            <span class="royal-card-badge royal-cultural-badge">
+                                <i class="fas fa-landmark"></i>
+                                Cultural
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <div class="royal-card-content">
+                        <div class="royal-card-header">
+                            <h3 class="royal-card-title">Kyoto, Japan</h3>
+                            <div class="royal-card-rating">
+                                <div class="royal-stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <span class="royal-rating-text">4.9 (3.1k reviews)</span>
+                            </div>
+                        </div>
+                        
+                        <p class="royal-card-description">
+                            Immerse yourself in ancient traditions with private tea ceremonies, temple stays, and exclusive Geisha performances.
+                        </p>
+                        
+                        <div class="royal-card-features">
+                            <span class="royal-feature">
+                                <i class="fas fa-torii-gate"></i>
+                                Temple Stays
+                            </span>
+                            <span class="royal-feature">
+                                <i class="fas fa-leaf"></i>
+                                Tea Ceremonies
+                            </span>
+                            <span class="royal-feature">
+                                <i class="fas fa-history"></i>
+                                Ancient History
+                            </span>
+                        </div>
+                        
+                        <div class="royal-card-footer">
+                            <div class="royal-price-info">
+                                <span class="royal-price-from">From</span>
+                                <span class="royal-price">$3,800</span>
+                                <span class="royal-price-note">per person</span>
+                            </div>
+                            <button class="royal-explore-btn">
+                                Explore
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="royal-card-hover">
+                        <div class="royal-hover-content">
+                            <h4>Cultural Immersion</h4>
+                            <ul class="royal-offer-list">
+                                <li><i class="fas fa-check-circle"></i> Private Zen garden tour</li>
+                                <li><i class="fas fa-check-circle"></i> Traditional kaiseki dinner</li>
+                                <li><i class="fas fa-check-circle"></i> Kimono fitting experience</li>
+                            </ul>
+                            <button class="royal-quick-view">Quick View</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Destination Card 3 - Swiss Alps -->
+                <div class="royal-destination-card" data-category="europe luxury" data-rating="4.7">
+                    <div class="royal-card-image">
+                        <img src="./assets/view2.avif" alt="Swiss Alps - Snow capped mountains with luxury chalet" loading="lazy">
+                        <div class="royal-card-overlay">
+                            <button class="royal-card-save" aria-label="Save destination">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                            <span class="royal-card-badge royal-luxury-badge">
+                                <i class="fas fa-crown"></i>
+                                Luxury
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <div class="royal-card-content">
+                        <div class="royal-card-header">
+                            <h3 class="royal-card-title">Swiss Alps</h3>
+                            <div class="royal-card-rating">
+                                <div class="royal-stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </div>
+                                <span class="royal-rating-text">4.7 (1.8k reviews)</span>
+                            </div>
+                        </div>
+                        
+                        <p class="royal-card-description">
+                            Stay in private mountain chalets with panoramic views. Private ski instructors, helicopter tours, and gourmet alpine dining.
+                        </p>
+                        
+                        <div class="royal-card-features">
+                            <span class="royal-feature">
+                                <i class="fas fa-mountain"></i>
+                                Mountain Views
+                            </span>
+                            <span class="royal-feature">
+                                <i class="fas fa-skiing"></i>
+                                Private Skiing
+                            </span>
+                            <span class="royal-feature">
+                                <i class="fas fa-helicopter"></i>
+                                Scenic Flights
+                            </span>
+                        </div>
+                        
+                        <div class="royal-card-footer">
+                            <div class="royal-price-info">
+                                <span class="royal-price-from">From</span>
+                                <span class="royal-price">$5,500</span>
+                                <span class="royal-price-note">per person</span>
+                            </div>
+                            <button class="royal-explore-btn">
+                                Explore
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="royal-card-hover">
+                        <div class="royal-hover-content">
+                            <h4>Alpine Luxury</h4>
+                            <ul class="royal-offer-list">
+                                <li><i class="fas fa-check-circle"></i> Private chalet with chef</li>
+                                <li><i class="fas fa-check-circle"></i> Helicopter mountain tour</li>
+                                <li><i class="fas fa-check-circle"></i> Spa & wellness retreat</li>
+                            </ul>
+                            <button class="royal-quick-view">Quick View</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Destination Card 4 - Maldives -->
+                <div class="royal-destination-card" data-category="islands luxury" data-rating="4.9">
+                    <div class="royal-card-image">
+                        <img src="./assets/sea.avif" alt="Maldives - Overwater bungalows in turquoise lagoon" loading="lazy">
+                        <div class="royal-card-overlay">
+                            <button class="royal-card-save" aria-label="Save destination">
+                                <i class="far fa-heart"></i>
+                            </button>
+                            <span class="royal-card-badge royal-premium-badge">
+                                <i class="fas fa-crown"></i>
+                                Premium
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <div class="royal-card-content">
+                        <div class="royal-card-header">
+                            <h3 class="royal-card-title">Maldives</h3>
+                            <div class="royal-card-rating">
+                                <div class="royal-stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <span class="royal-rating-text">4.9 (2.7k reviews)</span>
+                            </div>
+                        </div>
+                        
+                        <p class="royal-card-description">
+                            Ultimate luxury in private overwater villas with glass floors, personal butlers, and untouched coral reefs.
+                        </p>
+                        
+                        <div class="royal-card-features">
+                            <span class="royal-feature">
+                                <i class="fas fa-water"></i>
+                                Overwater Villa
+                            </span>
+                            <span class="royal-feature">
+                                <i class="fas fa-fish"></i>
+                                Private Reef
+                            </span>
+                            <span class="royal-feature">
+                                <i class="fas fa-concierge-bell"></i>
+                                24/7 Butler
+                            </span>
+                        </div>
+                        
+                        <div class="royal-card-footer">
+                            <div class="royal-price-info">
+                                <span class="royal-price-from">From</span>
+                                <span class="royal-price">$6,800</span>
+                                <span class="royal-price-note">per person</span>
+                            </div>
+                            <button class="royal-explore-btn">
+                                Explore
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="royal-card-hover">
+                        <div class="royal-hover-content">
+                            <h4>Island Paradise</h4>
+                            <ul class="royal-offer-list">
+                                <li><i class="fas fa-check-circle"></i> Private island access</li>
+                                <li><i class="fas fa-check-circle"></i> Underwater dining</li>
+                                <li><i class="fas fa-check-circle"></i> Sunset dolphin cruise</li>
+                            </ul>
+                            <button class="royal-quick-view">Quick View</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- View More Button -->
+            <div class="royal-load-more">
+                <button class="royal-load-more-btn">
+                    <i class="fas fa-plus-circle"></i>
+                    Load More Destinations
+                </button>
+            </div>
+        </section>
+
+        <!-- Royal Experiences Section -->
+        <section id="experiences" class="royal-experiences-section">
+            <div class="royal-section-header">
+                <div class="royal-header-content">
+                    <h2 class="royal-section-title">
+                        <span class="royal-title-highlight">Exclusive</span>
+                        Royal Experiences
+                    </h2>
+                    <p class="royal-section-subtitle">
+                        Curated experiences that go beyond ordinary tourism
+                    </p>
+                </div>
+            </div>
+
+            <div class="royal-experiences-container">
+                <!-- Experience 1 -->
+                <div class="royal-experience-card royal-experience-featured">
+                    <div class="royal-experience-image">
+                        <img src="./assets/house.avif" alt="Private palace tour with exclusive access" loading="lazy">
+                        <div class="royal-experience-overlay">
+                            <span class="royal-experience-duration">
+                                <i class="fas fa-clock"></i>
+                                3 Days
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <div class="royal-experience-content">
+                        <h3 class="royal-experience-title">
+                            Palace & Castle Tours
+                            <span class="royal-experience-badge">VIP Access</span>
+                        </h3>
+                        
+                        <p class="royal-experience-description">
+                            Private after-hours tours of Europe's most magnificent palaces with royal historians.
+                        </p>
+                        
+                        <div class="royal-experience-highlights">
+                            <div class="royal-highlight">
+                                <i class="fas fa-check-circle"></i>
+                                Buckingham Palace private rooms
+                            </div>
+                            <div class="royal-highlight">
+                                <i class="fas fa-check-circle"></i>
+                                Versailles Hall of Mirrors private viewing
+                            </div>
+                            <div class="royal-highlight">
+                                <i class="fas fa-check-circle"></i>
+                                Neuschwanstein Castle exclusive access
+                            </div>
+                        </div>
+                        
+                        <div class="royal-experience-footer">
+                            <div class="royal-experience-price">
+                                <span class="royal-price">$2,500</span>
+                                <span class="royal-price-detail">per experience</span>
+                            </div>
+                            <button class="royal-book-now-btn">
+                                <i class="fas fa-calendar-check"></i>
+                                Book Experience
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Experience 2 -->
+                <div class="royal-experience-card">
+                    <div class="royal-experience-image">
+                        <img src="./assets/dish.avif" alt="Michelin star dining experience" loading="lazy">
+                        <div class="royal-experience-overlay">
+                            <span class="royal-experience-duration">
+                                <i class="fas fa-clock"></i>
+                                Evening
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <div class="royal-experience-content">
+                        <h3 class="royal-experience-title">
+                            Michelin Star Dining
+                            <span class="royal-experience-badge">Gourmet</span>
+                        </h3>
+                        
+                        <p class="royal-experience-description">
+                            Chef's table experiences at world-renowned restaurants with wine pairing.
+                        </p>
+                        
+                        <div class="royal-experience-highlights">
+                            <div class="royal-highlight">
+                                <i class="fas fa-check-circle"></i>
+                                Meet the chef personally
+                            </div>
+                            <div class="royal-highlight">
+                                <i class="fas fa-check-circle"></i>
+                                Exclusive tasting menu
+                            </div>
+                            <div class="royal-highlight">
+                                <i class="fas fa-check-circle"></i>
+                                Wine cellar tour
+                            </div>
+                        </div>
+                        
+                        <div class="royal-experience-footer">
+                            <div class="royal-experience-price">
+                                <span class="royal-price">$850</span>
+                                <span class="royal-price-detail">per person</span>
+                            </div>
+                            <button class="royal-book-now-btn">
+                                <i class="fas fa-calendar-check"></i>
+                                Book Experience
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Experience 3 -->
+                <div class="royal-experience-card">
+                    <div class="royal-experience-image">
+                        <img src="./assets/undersea.avif" alt="Private yacht charter in Mediterranean" loading="lazy">
+                        <div class="royal-experience-overlay">
+                            <span class="royal-experience-duration">
+                                <i class="fas fa-clock"></i>
+                                7 Days
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <div class="royal-experience-content">
+                        <h3 class="royal-experience-title">
+                            Private Yacht Charter
+                            <span class="royal-experience-badge">Luxury</span>
+                        </h3>
+                        
+                        <p class="royal-experience-description">
+                            Mediterranean cruise with personal crew, chef, and custom itinerary.
+                        </p>
+                        
+                        <div class="royal-experience-highlights">
+                            <div class="royal-highlight">
+                                <i class="fas fa-check-circle"></i>
+                                Fully crewed private yacht
+                            </div>
+                            <div class="royal-highlight">
+                                <i class="fas fa-check-circle"></i>
+                                Personal chef & sommelier
+                            </div>
+                            <div class="royal-highlight">
+                                <i class="fas fa-check-circle"></i>
+                                Custom island hopping
+                            </div>
+                        </div>
+                        
+                        <div class="royal-experience-footer">
+                            <div class="royal-experience-price">
+                                <span class="royal-price">$15,000</span>
+                                <span class="royal-price-detail">per week</span>
+                            </div>
+                            <button class="royal-book-now-btn">
+                                <i class="fas fa-calendar-check"></i>
+                                Book Experience
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Community Section -->
+        <section id="community" class="royal-community-section">
+            <div class="royal-section-header">
+                <div class="royal-header-content">
+                    <h2 class="royal-section-title">
+                        <span class="royal-title-highlight">Royal</span>
+                        Traveler Community
+                    </h2>
+                    <p class="royal-section-subtitle">
+                        Join thousands of elite travelers sharing their royal experiences
+                    </p>
+                </div>
+                
+                <a href="#join-community" class="royal-community-join">
+                    <i class="fas fa-user-plus"></i>
+                    Join Community
+                </a>
+            </div>
+
+            <div class="royal-community-container">
+                <!-- Community Stats -->
+                <div class="royal-community-stats">
+                    <div class="royal-community-stat">
+                        <span class="royal-stat-number">25K+</span>
+                        <span class="royal-stat-label">Royal Members</span>
+                    </div>
+                    <div class="royal-community-stat">
+                        <span class="royal-stat-number">48K+</span>
+                        <span class="royal-stat-label">Experiences Shared</span>
+                    </div>
+                    <div class="royal-community-stat">
+                        <span class="royal-stat-number">92%</span>
+                        <span class="royal-stat-label">Member Satisfaction</span>
+                    </div>
+                    <div class="royal-community-stat">
+                        <span class="royal-stat-number">150+</span>
+                        <span class="royal-stat-label">Countries Explored</span>
+                    </div>
+                </div>
+
+                <!-- Traveler Stories -->
+                <div class="royal-traveler-stories">
+                    <div class="royal-story-card">
+                        <div class="royal-story-header">
+                            <div class="royal-story-author">
+                                <div class="royal-author-avatar">
+                                    <img src="./assets/sarah.avif" alt="Sarah Johnson" loading="lazy">
+                                </div>
+                                <div class="royal-author-info">
+                                    <h4 class="royal-author-name">Sarah Johnson</h4>
+                                    <span class="royal-author-title">Luxury Travel Blogger</span>
+                                </div>
+                            </div>
+                            <div class="royal-story-badge">
+                                <i class="fas fa-crown"></i>
+                                Elite Member
+                            </div>
+                        </div>
+                        
+                        <div class="royal-story-content">
+                            <h3 class="royal-story-title">A Week in Italian Villas</h3>
+                            <p class="royal-story-excerpt">
+                                "The private villa tour through Tuscany was beyond imagination. Waking up to vineyard views and private chefs..."
+                            </p>
+                        </div>
+                        
+                        <div class="royal-story-footer">
+                            <div class="royal-story-meta">
+                                <span class="royal-story-location">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    Tuscany, Italy
+                                </span>
+                                <span class="royal-story-date">
+                                    <i class="far fa-clock"></i>
+                                    2 days ago
+                                </span>
+                            </div>
+                            <div class="royal-story-actions">
+                                <button class="royal-story-like">
+                                    <i class="far fa-heart"></i>
+                                    248
+                                </button>
+                                <button class="royal-story-comment">
+                                    <i class="far fa-comment"></i>
+                                    42
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="royal-story-card">
+                        <div class="royal-story-header">
+                            <div class="royal-story-author">
+                                <div class="royal-author-avatar">
+                                    <img src="./assets/josh.avif" alt="Michael Chen" loading="lazy">
+                                </div>
+                                <div class="royal-author-info">
+                                    <h4 class="royal-author-name">Michael Chen</h4>
+                                    <span class="royal-author-title">Food & Travel Critic</span>
+                                </div>
+                            </div>
+                            <div class="royal-story-badge">
+                                <i class="fas fa-star"></i>
+                                Top Contributor
+                            </div>
+                        </div>
+                        
+                        <div class="royal-story-content">
+                            <h3 class="royal-story-title">Japanese Ryokan Experience</h3>
+                            <p class="royal-story-excerpt">
+                                "Staying at a 400-year-old ryokan with private onsen was transformative. The kaiseki dinner prepared by..."
+                            </p>
+                        </div>
+                        
+                        <div class="royal-story-footer">
+                            <div class="royal-story-meta">
+                                <span class="royal-story-location">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    Kyoto, Japan
+                                </span>
+                                <span class="royal-story-date">
+                                    <i class="far fa-clock"></i>
+                                    1 week ago
+                                </span>
+                            </div>
+                            <div class="royal-story-actions">
+                                <button class="royal-story-like">
+                                    <i class="far fa-heart"></i>
+                                    189
+                                </button>
+                                <button class="royal-story-comment">
+                                    <i class="far fa-comment"></i>
+                                    31
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Newsletter Section -->
+        <section class="royal-newsletter-section">
+            <div class="royal-newsletter-container">
+                <div class="royal-newsletter-content">
+                    <h2 class="royal-newsletter-title">
+                        Join the Royal Circle
+                    </h2>
+                    <p class="royal-newsletter-subtitle">
+                        Get exclusive access to premium deals, early booking offers, and curated travel inspiration.
+                    </p>
+                    
+                    <form class="royal-newsletter-form">
+                        <div class="royal-form-row">
+                            <div class="royal-input-group">
+                                <input type="email" class="royal-newsletter-input" placeholder="Your royal email address" required>
+                                <button type="submit" class="royal-newsletter-btn">
+                                    <i class="fas fa-paper-plane"></i>
+                                    Subscribe
+                                </button>
+                            </div>
+                            <div class="royal-newsletter-agreement">
+                                <label class="royal-checkbox-label royal-small">
+                                    <input type="checkbox" required>
+                                    <span class="royal-checkbox-custom"></span>
+                                    I agree to receive exclusive offers and travel inspiration
+                                </label>
+                            </div>
+                        </div>
+                    </form>
+                    
+                    <div class="royal-newsletter-features">
+                        <div class="royal-feature-item">
+                            <i class="fas fa-gift"></i>
+                            <span>Exclusive Member Offers</span>
+                        </div>
+                        <div class="royal-feature-item">
+                            <i class="fas fa-star"></i>
+                            <span>Early Access to New Experiences</span>
+                        </div>
+                        <div class="royal-feature-item">
+                            <i class="fas fa-crown"></i>
+                            <span>VIP Travel Concierge</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="royal-footer">
+        <div class="royal-footer-container">
+            <!-- Footer Main -->
+            <div class="royal-footer-main">
+                <!-- Company Info -->
+                <div class="royal-footer-company">
+                    <div class="royal-footer-logo">
+                        <div class="royal-logo-footer">
+                            <span class="royal-logo-crown">👑</span>
+                            <span class="royal-logo-text">RoyalRoutes</span>
+                        </div>
+                        <p class="royal-footer-tagline">
+                            Redefining luxury travel experiences for the discerning traveler.
+                        </p>
+                    </div>
+                    
+                    <div class="royal-footer-social">
+                        <a href="#" class="royal-social-link" aria-label="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="royal-social-link" aria-label="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="royal-social-link" aria-label="Twitter">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="royal-social-link" aria-label="Pinterest">
+                            <i class="fab fa-pinterest-p"></i>
+                        </a>
+                        <a href="#" class="royal-social-link" aria-label="YouTube">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="royal-footer-links">
+                    <div class="royal-link-column">
+                        <h4 class="royal-links-title">Discover</h4>
+                        <ul class="royal-links-list">
+                            <li><a href="#destinations">Featured Destinations</a></li>
+                            <li><a href="#experiences">Royal Experiences</a></li>
+                            <li><a href="#luxury-stays">Luxury Stays</a></li>
+                            <li><a href="#private-tours">Private Tours</a></li>
+                            <li><a href="#seasonal-offers">Seasonal Offers</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="royal-link-column">
+                        <h4 class="royal-links-title">Services</h4>
+                        <ul class="royal-links-list">
+                            <li><a href="#trip-planning">Trip Planning</a></li>
+                            <li><a href="#concierge">VIP Concierge</a></li>
+                            <li><a href="#transportation">Private Transportation</a></li>
+                            <li><a href="#dining">Exclusive Dining</a></li>
+                            <li><a href="#events">Special Events</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="royal-link-column">
+                        <h4 class="royal-links-title">Company</h4>
+                        <ul class="royal-links-list">
+                            <li><a href="#about">About Us</a></li>
+                            <li><a href="#careers">Careers</a></li>
+                            <li><a href="#press">Press</a></li>
+                            <li><a href="#partners">Partners</a></li>
+                            <li><a href="#contact">Contact</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="royal-link-column">
+                        <h4 class="royal-links-title">Support</h4>
+                        <ul class="royal-links-list">
+                            <li><a href="#help-center">Help Center</a></li>
+                            <li><a href="#faq">FAQ</a></li>
+                            <li><a href="#safety">Travel Safety</a></li>
+                            <li><a href="#cancellation">Cancellation Policy</a></li>
+                            <li><a href="#privacy">Privacy Policy</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Bottom -->
+            <div class="royal-footer-bottom">
+                <!-- Trust Badges -->
+                <div class="royal-trust-badges">
+                    <div class="royal-badge">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Secure Booking</span>
+                    </div>
+                    <div class="royal-badge">
+                        <i class="fas fa-award"></i>
+                        <span>Best in Luxury Travel 2024</span>
+                    </div>
+                    <div class="royal-badge">
+                        <i class="fas fa-lock"></i>
+                        <span>SSL Protected</span>
+                    </div>
+                    <div class="royal-badge">
+                        <i class="fas fa-star"></i>
+                        <span>5-Star Rated</span>
+                    </div>
+                </div>
+                
+                <!-- App Download -->
+                <div class="royal-app-download">
+                    <h4 class="royal-app-title">Download Our App</h4>
+                    <div class="royal-app-buttons">
+                        <a href="#" class="royal-app-btn royal-apple-btn">
+                            <i class="fab fa-apple"></i>
+                            <div class="royal-app-text">
+                                <span class="royal-app-available">Download on the</span>
+                                <span class="royal-app-store">App Store</span>
+                            </div>
+                        </a>
+                        <a href="#" class="royal-app-btn royal-google-btn">
+                            <i class="fab fa-google-play"></i>
+                            <div class="royal-app-text">
+                                <span class="royal-app-available">Get it on</span>
+                                <span class="royal-app-store">Google Play</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Copyright -->
+                <div class="royal-copyright">
+                    <p>&copy; <span id="current-year">2024</span> RoyalRoutes. All rights reserved. Travel like royalty.</p>
+                    <div class="royal-legal-links">
+                        <a href="#terms">Terms of Service</a>
+                        <span class="royal-separator">|</span>
+                        <a href="#privacy">Privacy Policy</a>
+                        <span class="royal-separator">|</span>
+                        <a href="#cookies">Cookie Policy</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Navigation Menu -->
+    <div class="royal-mobile-menu">
+        <div class="royal-mobile-menu-header">
+            <div class="royal-mobile-logo">
+                <span class="royal-logo-crown">👑</span>
+                <span class="royal-logo-text">RoyalRoutes</span>
+            </div>
+            <button class="royal-mobile-close">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <nav class="royal-mobile-nav">
+            <a href="#discover" class="royal-mobile-nav-item">
+                <i class="fas fa-compass"></i>
+                Discover
+            </a>
+            <a href="#destinations" class="royal-mobile-nav-item">
+                <i class="fas fa-map-marked-alt"></i>
+                Destinations
+            </a>
+            <a href="#experiences" class="royal-mobile-nav-item">
+                <i class="fas fa-crown"></i>
+                Royal Experiences
+            </a>
+            <a href="#community" class="royal-mobile-nav-item">
+                <i class="fas fa-users"></i>
+                Community
+            </a>
+            <a href="#trip-planner" class="royal-mobile-nav-item">
+                <i class="fas fa-calendar-alt"></i>
+                Trip Planner
+            </a>
+            <a href="#profile" class="royal-mobile-nav-item">
+                <i class="fas fa-user-circle"></i>
+                My Profile
+            </a>
+            <a href="#settings" class="royal-mobile-nav-item">
+                <i class="fas fa-cog"></i>
+                Settings
+            </a>
+        </nav>
+        
+        <div class="royal-mobile-footer">
+            <div class="royal-mobile-language">
+                <select class="royal-mobile-lang-select">
+                    <option value="en">English</option>
+                    <option value="es">Español</option>
+                    <option value="fr">Français</option>
+                    <option value="de">Deutsch</option>
+                </select>
+            </div>
+            
+            <div class="royal-mobile-currency">
+                <select class="royal-mobile-currency-select">
+                    <option value="usd">USD ($)</option>
+                    <option value="eur">EUR (€)</option>
+                    <option value="gbp">GBP (£)</option>
+                    <option value="jpy">JPY (¥)</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <!-- Back to Top Button -->
+    <button class="royal-back-to-top" aria-label="Back to top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- Modal for Quick View -->
+    <div class="royal-modal-overlay">
+        <div class="royal-modal">
+            <button class="royal-modal-close" aria-label="Close modal">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="royal-modal-content">
+                <!-- Dynamic content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Indicator -->
+    <div class="royal-loading-indicator">
+        <div class="royal-loading-content">
+            <div class="royal-loading-crown">
+                <i class="fas fa-crown"></i>
+            </div>
+            <p class="royal-loading-text">Loading Royal Experiences...</p>
+        </div>
+    </div>
+
+    <!-- Link to external CSS -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- JavaScript Files -->
+    
+</body>
+<script src="./app.js" defer></script>
+</html>
